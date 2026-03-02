@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Ngày 8/3</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Nút bấm mở thư -->
+        <div class="gift-container" id="giftBox">
+            <div class="box" onclick="openGift()">🎁</div>
+            <p class="click-text">Bấm vào hộp quà để mở lời chúc nhé!</p>
+        </div>
+
+        <!-- Nội dung chính (ẩn ban đầu) -->
+        <div class="letter hidden" id="letter">
+            <!-- Menu tabs chuyển đổi -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('poem')">
+                    <i class="fas fa-feather-alt"></i> Thơ
+                </button>
+                <button class="tab-btn" onclick="showTab('photos')">
+                    <i class="fas fa-images"></i> Ảnh Kỷ Niệm
+                </button>
+            </div>
+
+            <!-- Nội dung Tab Thơ -->
+            <div class="tab-content active" id="poem">
+                <div class="poem-box">
+                    <h1>💐 Chúc Mừng 8/3 💐</h1>
+                    <div class="poem-content">
+                        <p>
+                            Chị à, nhân ngày 8/3,<br>
+                            Em gửi tặng cả trái tim,<br>
+                            Chúc Chị luôn xinh đẹp,<br>
+                            Luôn thành công trên đường đi của mình!<br>
+                            <strong>Yêu Chị nhiều lắm! ❤️</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nội dung Tab Hình ảnh -->
+            <div class="tab-content" id="photos">
+                <h1>📸 Khoảnh Khắc Kỷ Niệm 📸</h1>
+                <div class="gallery">
+                    <!-- Ảnh 1 -->
+                    <div class="photo-frame">
+                        <img src="images/anh1.jpg" alt="Ảnh kỷ niệm 1" onerror="this.src='https://via.placeholder.com/300x200?text=Them+anh+1'">
+                        <p class="photo-caption">Khoảnh khắc đáng nhớ 🔥</p>
+                    </div>
+                    <!-- Ảnh 2 -->
+                    <div class="photo-frame">
+                        <img src="images/anh2.jpg" alt="Ảnh kỷ niệm 2" onerror="this.src='https://via.placeholder.com/300x200?text=Them+anh+2'">
+                        <p class="photo-caption">Ngày tuyệt vời là được vui vẻ cùng chị ✨</p>
+                    </div>
+                    <!-- Ảnh 3 -->
+                    <div class="photo-frame">
+                        <img src="images/anh3.jpg" alt="Ảnh kỷ niệm 3" onerror="this.src='https://via.placeholder.com/300x200?text=Them+anh+3'">
+                        <p class="photo-caption">em ước mình có thể cùng nhau đi mãi mãi 💕</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút đóng -->
+            <button class="close-btn" onclick="closeGift()">
+                <i class="fas fa-times"></i> Đóng
+            </button>
+
+            <!-- Hoa rơi trang trí -->
+            <div class="flower">🌸</div>
+            <div class="flower f2">🌹</div>
+            <div class="flower f3">🌺</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

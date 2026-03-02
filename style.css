@@ -1,0 +1,236 @@
+/* Cài đặt chung */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffe6f2 0%, #fff0f5 100%);
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+}
+
+/* ===== PHẦN HỘP QUÀ ===== */
+.gift-container {
+    transition: opacity 0.5s ease;
+}
+
+.box {
+    font-size: 100px;
+    cursor: pointer;
+    animation: shake 2s infinite;
+    user-select: none;
+}
+
+.click-text {
+    color: #d63384;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* ===== PHẦN THƯ CHÍNH ===== */
+.letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    border: 5px solid #ff99cc;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(214, 51, 132, 0.3);
+    padding: 20px;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+    overflow-y: auto;
+}
+
+.letter.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.letter::-webkit-scrollbar {
+    width: 8px;
+}
+
+.letter::-webkit-scrollbar-thumb {
+    background: #ff99cc;
+    border-radius: 4px;
+}
+
+/* ===== MENU TABS ===== */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #ff99cc;
+    background: white;
+    color: #d63384;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    background: #ffe6f2;
+}
+
+.tab-btn.active {
+    background: #d63384;
+    color: white;
+    border-color: #d63384;
+}
+
+.tab-btn i {
+    margin-right: 8px;
+}
+
+/* ===== NỘI DUNG TAB ===== */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Phần Thơ */
+.poem-box {
+    background: linear-gradient(135deg, #fff5f8 0%, #ffe6f2 100%);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px dashed #ff99cc;
+}
+
+.poem-box h1 {
+    color: #d63384;
+    font-family: 'Pacifico', cursive;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.poem-content p {
+    color: #555;
+    line-height: 2;
+    font-size: 16px;
+}
+
+/* Phần Hình ảnh */
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.photo-frame {
+    background: white;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.photo-frame:hover {
+    transform: scale(1.02);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo-caption {
+    color: #888;
+    font-size: 14px;
+    margin: 8px 0 0 0;
+    font-style: italic;
+}
+
+/* Nút đóng */
+.close-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background-color: #d63384;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.close-btn:hover {
+    background-color: #a61e61;
+}
+
+/* Ẩn/Hiện */
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* Hoa rơi */
+.flower {
+    position: absolute;
+    font-size: 25px;
+    animation: fall 3s linear infinite;
+    top: -20px;
+    pointer-events: none;
+}
+
+.f2 { left: 10%; animation-delay: 1s; }
+.f3 { left: 90%; animation-delay: 2s; }
+
+/* Animation */
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+@keyframes fall {
+    0% { top: -20px; opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .letter {
+        width: 95%;
+        padding: 15px;
+    }
+    
+    .tab-btn {
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    .photo-frame img {
+        height: 150px;
+    }
+}
